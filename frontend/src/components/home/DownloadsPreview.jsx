@@ -1,48 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { FiBookOpen, FiFileText, FiCalendar, FiSun, FiEdit3, FiArrowRight, FiDownload, FiEye } from 'react-icons/fi';
-
-const CALENDAR_PDF_URL = '/pdf/ACADEMIC%20CALENDER..pdf';
-
-const PREVIEW_RESOURCES = [
-  {
-    id: 'academic-calendar',
-    title: 'Academic Calendar',
-    category: 'Academic Calendar',
-    description: 'Official S.S. Global Public School Academic Calendar',
-    icon: FiCalendar,
-    isAvailable: true,
-    pdfUrl: CALENDAR_PDF_URL,
-  },
-  {
-    id: 'book-list',
-    title: 'Book List',
-    category: 'Book List',
-    icon: FiBookOpen,
-    isAvailable: false,
-  },
-  {
-    id: 'syllabus',
-    title: 'Syllabus',
-    category: 'Syllabus',
-    icon: FiFileText,
-    isAvailable: false,
-  },
-  {
-    id: 'holiday-calendar',
-    title: 'Holiday Calendar',
-    category: 'Holiday Calendar',
-    icon: FiSun,
-    isAvailable: false,
-  },
-  {
-    id: 'annual-calendar',
-    title: 'Annual Calendar',
-    category: 'Annual Calendar',
-    icon: FiEdit3,
-    isAvailable: false,
-  },
-];
+import { FiArrowRight, FiDownload, FiEye } from 'react-icons/fi';
+import { ACADEMIC_PUBLICATIONS } from '../../config/academicDocuments';
 
 const DownloadsPreview = () => {
   return (
@@ -73,7 +32,7 @@ const DownloadsPreview = () => {
 
         {/* Ledger-style Publications Table */}
         <div className="bg-[#F4EFE3] border border-[#CFC5B1] rounded-sm divide-y divide-[#CFC5B1]">
-          {PREVIEW_RESOURCES.map((item) => {
+          {ACADEMIC_PUBLICATIONS.map((item) => {
             const Icon = item.icon;
             return (
               <div
@@ -99,9 +58,9 @@ const DownloadsPreview = () => {
                         {item.isAvailable ? 'Available' : 'Coming Soon'}
                       </span>
                     </div>
-                    {item.description && (
+                    {(item.shortDescription || item.description) && (
                       <p className="text-xs text-[#55594E] mt-0.5">
-                        {item.description}
+                        {item.shortDescription || item.description}
                       </p>
                     )}
                   </div>
@@ -115,13 +74,13 @@ const DownloadsPreview = () => {
                         target="_blank"
                         rel="noopener noreferrer"
                         className="px-3.5 py-2 bg-[#EBE2CC] hover:bg-[#DED5C1] text-[#34483B] font-semibold text-xs rounded-sm border border-[#CFC5B1] transition-colors inline-flex items-center gap-1.5"
-                        title="View Calendar in New Tab"
+                        title={`View ${item.title} in New Tab`}
                       >
                         <FiEye className="text-sm" /> View
                       </a>
                       <a
                         href={item.pdfUrl}
-                        download="Academic_Calendar_SS_Global_Public_School.pdf"
+                        download={item.downloadFilename}
                         className="px-4 py-2 bg-[#AD8746] hover:bg-[#8E6D35] text-white font-semibold text-xs rounded-sm transition-colors inline-flex items-center gap-1.5"
                       >
                         <FiDownload className="text-sm" /> Download PDF
