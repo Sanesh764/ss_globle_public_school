@@ -17,10 +17,10 @@ export const loginAdmin = asyncHandler(async (req, res) => {
   }
 
   let searchCriteria = [{ email: loginInput }, { username: loginInput }];
-  if (loginInput === 'staff') {
-    searchCriteria.push({ email: 'staff@ssglobal.edu.in' });
-  } else if (loginInput === 'admin') {
-    searchCriteria.push({ email: process.env.ADMIN_EMAIL || 'admin@ssglobalpublicschool.edu.in' });
+  if (loginInput === 'staff' && process.env.STAFF_EMAIL) {
+    searchCriteria.push({ email: process.env.STAFF_EMAIL.trim().toLowerCase() });
+  } else if (loginInput === 'admin' && process.env.ADMIN_EMAIL) {
+    searchCriteria.push({ email: process.env.ADMIN_EMAIL.trim().toLowerCase() });
   }
 
   // Explicitly select password since select: false in schema

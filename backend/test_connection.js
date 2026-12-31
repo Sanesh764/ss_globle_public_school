@@ -11,7 +11,7 @@ import mongoose from 'mongoose';
 import { v2 as cloudinary } from 'cloudinary';
 
 console.log('--- Testing Environment & Services with Custom DNS ---');
-console.log('MONGO_URI:', process.env.MONGO_URI);
+console.log('MONGO_URI:', process.env.MONGO_URI ? '[configured]' : '[missing]');
 
 cloudinary.config({
   cloud_name: process.env.CLOUDINARY_CLOUD_NAME,

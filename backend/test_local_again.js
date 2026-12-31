@@ -5,6 +5,13 @@ import { seedInitialData } from './src/utils/seedData.js';
 import app from './src/app.js';
 
 async function testLocal() {
+  const adminEmail = process.env.ADMIN_EMAIL;
+  const adminPassword = process.env.ADMIN_PASSWORD;
+  if (!adminEmail || !adminPassword) {
+    console.error('[CONFIG ERROR] ADMIN_EMAIL and ADMIN_PASSWORD must be set in .env to run test_local_again.js');
+    process.exit(1);
+  }
+
   await connectDB();
   await seedInitialData();
   const server = app.listen(5010, async () => {
@@ -15,7 +22,7 @@ async function testLocal() {
           'Content-Type': 'application/json',
           'Origin': 'https://main.dlzshhty32uyq.amplifyapp.com',
         },
-        body: JSON.stringify({ email: 'admin@ssglobal.edu.in', password: 'Admin@123456' }),
+        body: JSON.stringify({ email: adminEmail, password: adminPassword }),
       });
       const data = await res.json();
       console.log('Local Server Response Status:', res.status);

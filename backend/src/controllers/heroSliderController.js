@@ -70,7 +70,7 @@ export const createHeroSlide = async (req, res, next) => {
 
     const newSlide = await HeroSlide.create({
       backgroundImage,
-      badge: badge || 'Admissions Open 2026-2027',
+      badge: badge || 'Admissions Open 2027-2028',
       title: title || 'Welcome to',
       highlightTitle: highlightTitle || 'S.S. Global Public School',
       description: description || 'Providing premier CBSE curriculum education with smart classrooms and modern facilities.',

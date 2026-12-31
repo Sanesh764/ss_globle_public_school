@@ -15,40 +15,48 @@ const __dirname = path.dirname(__filename);
 
 export const seedDatabase = async () => {
   try {
-    // 1. Seed Default Admin User
-    const adminEmail = process.env.ADMIN_EMAIL || 'admin@ssglobalpublicschool.edu.in';
-    const adminPassword = process.env.ADMIN_PASSWORD || 'Admin@123456';
+    // 1. Seed Default Admin User (requires ADMIN_EMAIL and ADMIN_PASSWORD in env)
+    const adminEmail = process.env.ADMIN_EMAIL;
+    const adminPassword = process.env.ADMIN_PASSWORD;
 
-    let adminUser = await Admin.findOne({ email: adminEmail });
+    if (!adminEmail || !adminPassword || adminPassword.trim().length < 8) {
+      console.warn('[Seeding Warning] Skipping default superadmin creation: ADMIN_EMAIL and ADMIN_PASSWORD (min 8 chars) must be set.');
+    } else {
+      let adminUser = await Admin.findOne({ email: adminEmail });
 
-    if (!adminUser) {
-      adminUser = await Admin.create({
-        name: 'S.S. Global Admin',
-        email: adminEmail,
-        password: adminPassword,
-        role: 'superadmin',
-      });
-      console.log(`[Seeding] Created default superadmin account: ${adminEmail}`);
-    } else if (adminUser.role !== 'superadmin') {
-      adminUser.role = 'superadmin';
-      await adminUser.save();
+      if (!adminUser) {
+        adminUser = await Admin.create({
+          name: 'S.S. Global Admin',
+          email: adminEmail,
+          password: adminPassword,
+          role: 'superadmin',
+        });
+        console.log(`[Seeding] Created default superadmin account: ${adminEmail}`);
+      } else if (adminUser.role !== 'superadmin') {
+        adminUser.role = 'superadmin';
+        await adminUser.save();
+      }
     }
 
-    // 1b. Seed Default Staff Admin User
-    const staffEmail = 'staff@ssglobal.edu.in';
-    const staffPassword = 'Staff@123';
+    // 1b. Seed Default Staff Admin User (requires STAFF_EMAIL and STAFF_PASSWORD in env)
+    const staffEmail = process.env.STAFF_EMAIL;
+    const staffPassword = process.env.STAFF_PASSWORD;
 
-    let staffUser = await Admin.findOne({ email: staffEmail });
+    if (staffEmail && staffPassword && staffPassword.trim().length >= 8) {
+      let staffUser = await Admin.findOne({ email: staffEmail });
 
-    if (!staffUser) {
-      staffUser = await Admin.create({
-        name: 'School Staff',
-        email: staffEmail,
-        password: staffPassword,
-        role: 'staff',
-        isActive: true,
-      });
-      console.log(`[Seeding] Created default staff admin account: ${staffEmail}`);
+      if (!staffUser) {
+        staffUser = await Admin.create({
+          name: 'School Staff',
+          email: staffEmail,
+          password: staffPassword,
+          role: 'staff',
+          isActive: true,
+        });
+        console.log(`[Seeding] Created default staff admin account: ${staffEmail}`);
+      }
+    } else {
+      console.warn('[Seeding Warning] Skipping default staff creation: STAFF_EMAIL and STAFF_PASSWORD (min 8 chars) not set.');
     }
     
     // 2. Seed Default Settings
@@ -80,7 +88,7 @@ export const seedDatabase = async () => {
     if (noticesCount === 0) {
       await Notice.insertMany([
         {
-          title: 'Admissions Open for Academic Session 2026-27',
+          title: 'Admissions Open for Academic Session 2027-2028',
           content:
             'Applications are invited for Nursery to Class IX & XI for the upcoming academic session. Visit the school office or contact us for details.',
           category: 'Admission',
@@ -187,7 +195,7 @@ export const seedDatabase = async () => {
       await HeroSlide.insertMany([
         {
           backgroundImage: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1600&auto=format&fit=crop',
-          badgeText: 'ADMISSIONS OPEN FOR SESSION 2026-27',
+          badgeText: 'ADMISSIONS OPEN FOR SESSION 2027-2028',
           title: 'Empowering Minds & Shaping Future Leaders',
           highlightTitle: 'Through Quality CBSE Education',
           description: 'S.S. Global Public School provides modern smart classrooms, science labs, sports facilities, and strong moral values in Daudnagar, Bihar.',

@@ -7,7 +7,7 @@ const __dirname = path.dirname(__filename);
 
 const slideMetadataConfig = {
   'front-1': {
-    badge: 'Admissions Open for Academic Session 2026-2027',
+    badge: 'Admissions Open for Academic Session 2027-2028',
     title: 'Welcome to',
     highlightTitle: 'S.S. Global Public School',
     description: 'Providing premier CBSE curriculum with smart classrooms, science laboratories, sports, and holistic character development.',
@@ -153,7 +153,7 @@ const getFallbackSlides = () => {
       id: 'default-1',
       filename: 'school.webp',
       backgroundImage: '/school.webp',
-      badge: 'Admissions Open for Academic Session 2026-2027',
+      badge: 'Admissions Open for Academic Session 2027-2028',
       title: 'Welcome to',
       highlightTitle: 'S.S. Global Public School',
       description: 'Providing premier CBSE curriculum with smart classrooms, science laboratories, sports, and holistic character development.',

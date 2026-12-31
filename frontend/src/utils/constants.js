@@ -1,5 +1,7 @@
 import { SCHOOL_DETAILS_FALLBACK } from '../config/fallbackData.js';
 
+export const CURRENT_ACADEMIC_SESSION = '2027-2028';
+
 export const API_BASE_URL = '/api';
 
 export const SCHOOL_DEFAULTS = SCHOOL_DETAILS_FALLBACK;

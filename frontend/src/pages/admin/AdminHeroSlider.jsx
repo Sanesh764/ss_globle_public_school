@@ -8,6 +8,7 @@ import {
   reorderHeroSlidesApi,
 } from '../../services/heroSliderService';
 import { getImageUrl } from '../../services/api';
+import { CURRENT_ACADEMIC_SESSION } from '../../utils/constants';
 import { useToast } from '../../hooks/useToast';
 import AdminHeader from '../../components/admin/AdminHeader';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
@@ -36,7 +37,7 @@ const AdminHeroSlider = () => {
   const { addToast } = useToast();
 
   const [formData, setFormData] = useState({
-    badge: 'Admissions Open 2026-2027',
+    badge: `Admissions Open ${CURRENT_ACADEMIC_SESSION}`,
     title: 'Welcome to',
     highlightTitle: 'S.S. Global Public School',
     description: 'Providing premier CBSE curriculum with smart classrooms and state-of-the-art facilities.',
@@ -71,7 +72,7 @@ const AdminHeroSlider = () => {
   const handleOpenAddModal = () => {
     setEditingSlide(null);
     setFormData({
-      badge: 'Admissions Open 2026-2027',
+      badge: `Admissions Open ${CURRENT_ACADEMIC_SESSION}`,
       title: 'Welcome to',
       highlightTitle: 'S.S. Global Public School',
       description: '',
@@ -373,7 +374,7 @@ const AdminHeroSlider = () => {
                   type="text"
                   value={formData.badge}
                   onChange={(e) => setFormData({ ...formData, badge: e.target.value })}
-                  placeholder="e.g. Admissions Open 2026-2027"
+                  placeholder={`e.g. Admissions Open ${CURRENT_ACADEMIC_SESSION}`}
                   className="w-full px-4 py-2.5 bg-[#EBE2CC]/50 border border-[#CFC5B1] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#34483B] focus:border-[#34483B]"
                 />
               </div>

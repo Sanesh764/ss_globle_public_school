@@ -2,6 +2,7 @@ import React, { useContext } from 'react';
 import { Link } from 'react-router-dom';
 import { FiArrowRight, FiPhoneCall } from 'react-icons/fi';
 import { SettingContext } from '../../context/SettingContext';
+import { CURRENT_ACADEMIC_SESSION } from '../../utils/constants';
 
 const CallToAction = () => {
   const { settings } = useContext(SettingContext);
@@ -11,7 +12,7 @@ const CallToAction = () => {
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
         <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#AD8746]">
           <span className="w-6 h-[1.5px] bg-[#AD8746]" />
-          <span>Admission Session 2026–2027 Open</span>
+          <span>Admission Session {CURRENT_ACADEMIC_SESSION} Open</span>
           <span className="w-6 h-[1.5px] bg-[#AD8746]" />
         </div>
 

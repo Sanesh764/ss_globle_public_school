@@ -1,13 +1,21 @@
+import 'dotenv/config';
 import mongoose from 'mongoose';
 import app from './src/app.js';
 import connectDB from './src/config/db.js';
 
-// Validate required security environment variables on startup
+// Validate required security & database environment variables on startup (never log secret values)
 const jwtSecret = process.env.JWT_SECRET;
 const placeholderSecrets = ['replace_with_a_secure_random_jwt_secret_key_2026', 'your_jwt_secret', 'secret'];
 if (!jwtSecret || jwtSecret.trim() === '' || placeholderSecrets.includes(jwtSecret.trim())) {
   console.error('[SECURITY ERROR] Insecure or missing JWT_SECRET environment variable.');
-  console.error('[SECURITY ERROR] Please provide a valid, secure JWT_SECRET in your .env file.');
+  console.error('[SECURITY ERROR] Please provide a valid, secure JWT_SECRET in your environment configuration.');
+  process.exit(1);
+}
+
+const mongoUri = process.env.MONGO_URI;
+if (!mongoUri || !/^mongodb(\+srv)?:\/\//i.test(mongoUri.trim())) {
+  console.error('[CONFIG ERROR] Missing or invalid MONGO_URI environment variable.');
+  console.error('[CONFIG ERROR] Please provide a valid MongoDB connection string in your environment configuration.');
   process.exit(1);
 }
 

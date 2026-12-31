@@ -10,6 +10,7 @@
 export const SCHOOL_DETAILS_FALLBACK = {
   schoolName: 'S.S. Global Public School',
   tagline: 'Excellence in Education, Leadership in Life',
+  admissionButtonText: 'Admission Open 2027-2028',
   logo: '/logo.webp',
   heroImage: '/school.webp',
   founderPhoto: '/founder_image.jpeg',
@@ -125,7 +126,7 @@ export const HERO_SLIDES_FALLBACK = [
   {
     _id: 'fallback-hero-1',
     backgroundImage: '/school.webp',
-    badge: 'Admissions Open for Academic Session 2026-2027',
+    badge: 'Admissions Open for Academic Session 2027-2028',
     title: 'Welcome to',
     highlightTitle: 'S.S. Global Public School',
     description: 'Located in Daudnagar, Bihar. We provide premier CBSE curriculum education, smart classrooms, state-of-the-art computer & science laboratories, and comprehensive character building.',

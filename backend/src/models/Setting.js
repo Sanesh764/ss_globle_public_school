@@ -33,7 +33,7 @@ const settingSchema = new mongoose.Schema(
     },
     admissionButtonText: {
       type: String,
-      default: 'Admission Open 2026-27',
+      default: 'Admission Open 2027-2028',
     },
     admissionButtonLink: {
       type: String,

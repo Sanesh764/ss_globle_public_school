@@ -8,7 +8,7 @@ const heroSlideSchema = new mongoose.Schema(
     },
     badge: {
       type: String,
-      default: 'Admissions Open 2026-2027',
+      default: 'Admissions Open 2027-2028',
       trim: true,
     },
     title: {

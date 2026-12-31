@@ -4,6 +4,7 @@ import { FiMenu, FiX, FiLock, FiPhone, FiMail, FiMapPin, FiUserCheck, FiArrowRig
 import { SettingContext } from '../../context/SettingContext';
 import { AuthContext } from '../../context/AuthContext';
 import { trackAdmissionClick } from '../../utils/analytics';
+import { CURRENT_ACADEMIC_SESSION } from '../../utils/constants';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -64,7 +65,7 @@ const Navbar = () => {
 
           <div className="flex items-center space-x-3">
             <span className="hidden xs:inline-block sm:inline-block text-[#EBE2CC] border-r border-[#4B6353] pr-3 text-[10px] font-semibold tracking-widest uppercase">
-              Admissions Open 2026–27
+              {settings.admissionButtonText || `Admissions Open ${CURRENT_ACADEMIC_SESSION}`}
             </span>
 
             {isAuthenticated ? (
@@ -212,7 +213,7 @@ const Navbar = () => {
               }}
               className="block text-center w-full px-5 py-2.5 rounded-sm bg-[#34483B] hover:bg-[#27372D] text-[#F4EFE3] font-semibold text-sm tracking-wide transition-colors"
             >
-              Admission Open 2026–27
+              {settings.admissionButtonText || `Admission Open ${CURRENT_ACADEMIC_SESSION}`}
             </Link>
 
             {isAuthenticated ? (

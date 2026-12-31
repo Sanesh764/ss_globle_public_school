@@ -1,5 +1,45 @@
 import axios from 'axios';
 
+const DEFAULT_PROD_BACKEND_URL = 'https://ssgloblepublicschool-production.up.railway.app';
+
+export const normalizeBackendBaseUrl = (rawUrl) => {
+  if (!rawUrl || typeof rawUrl !== 'string') {
+    return DEFAULT_PROD_BACKEND_URL;
+  }
+
+  let normalized = rawUrl.trim().replace(/\/+$/, '');
+  if (!normalized) {
+    return DEFAULT_PROD_BACKEND_URL;
+  }
+
+  if (!/^https?:\/\//i.test(normalized) && !normalized.startsWith('/')) {
+    normalized = `https://${normalized}`;
+  }
+
+  return normalized.replace(/\/api$/i, '') || DEFAULT_PROD_BACKEND_URL;
+};
+
+export const normalizeApiBaseUrl = (rawUrl) => {
+  if (!rawUrl || typeof rawUrl !== 'string') {
+    return `${DEFAULT_PROD_BACKEND_URL}/api`;
+  }
+
+  let normalized = rawUrl.trim().replace(/\/+$/, '');
+  if (!normalized) {
+    return `${DEFAULT_PROD_BACKEND_URL}/api`;
+  }
+
+  if (!/^https?:\/\//i.test(normalized) && !normalized.startsWith('/')) {
+    normalized = `https://${normalized}`;
+  }
+
+  if (normalized === '/api' || /\/api$/i.test(normalized)) {
+    return normalized;
+  }
+
+  return `${normalized}/api`;
+};
+
 // Get production Railway backend URL or local Vite proxy based on environment
 export const getBackendBaseUrl = () => {
   const isLocal =
@@ -10,11 +50,12 @@ export const getBackendBaseUrl = () => {
     return 'http://localhost:5000';
   }
 
-  if (import.meta.env.VITE_API_URL) {
-    return import.meta.env.VITE_API_URL.replace(/\/api\/?$/, '');
+  const envApiUrl = import.meta.env?.VITE_API_URL;
+  if (envApiUrl) {
+    return normalizeBackendBaseUrl(envApiUrl);
   }
 
-  return 'https://ssgloblepublicschool-production.up.railway.app';
+  return DEFAULT_PROD_BACKEND_URL;
 };
 
 export const getApiBaseUrl = () => {
@@ -26,7 +67,7 @@ export const getApiBaseUrl = () => {
     return '/api';
   }
 
-  return import.meta.env.VITE_API_URL || 'https://ssgloblepublicschool-production.up.railway.app/api';
+  return normalizeApiBaseUrl(import.meta.env?.VITE_API_URL);
 };
 
 // Helper function to resolve image URLs cleanly in production

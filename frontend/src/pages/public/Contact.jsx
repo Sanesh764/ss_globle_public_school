@@ -3,6 +3,7 @@ import PageHeader from '../../components/common/PageHeader';
 import SEO from '../../components/common/SEO';
 import LocationSection from '../../components/common/LocationSection';
 import { SettingContext } from '../../context/SettingContext';
+import { CURRENT_ACADEMIC_SESSION } from '../../utils/constants';
 import { useToast } from '../../hooks/useToast';
 import { submitContactApi } from '../../services/contactService';
 import { getSchoolSchema } from '../../utils/seoSchema';
@@ -146,7 +147,7 @@ const Contact = () => {
               {/* Admission Note */}
               <div className="bg-[#34483B] text-[#F4EFE3] p-6 rounded-sm border border-[#27372D] space-y-2">
                 <h4 className="font-bold font-serif text-lg flex items-center gap-2">
-                  <FiCheckCircle className="text-[#AD8746] text-lg" /> Admissions Open 2026–2027
+                  <FiCheckCircle className="text-[#AD8746] text-lg" /> Admissions Open {CURRENT_ACADEMIC_SESSION}
                 </h4>
                 <p className="text-xs sm:text-sm text-[#EBE2CC]/85 leading-relaxed">
                   Parents can visit the school office during working hours to obtain the prospectus and admission registration form.

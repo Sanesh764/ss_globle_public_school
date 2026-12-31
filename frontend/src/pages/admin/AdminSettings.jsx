@@ -6,6 +6,7 @@ import { useToast } from '../../hooks/useToast';
 import { updateSettingsApi } from '../../services/settingService';
 import { FiSave, FiAlertCircle, FiCheckCircle, FiUploadCloud, FiFileText } from 'react-icons/fi';
 import GoogleMap from '../../components/common/GoogleMap';
+import { CURRENT_ACADEMIC_SESSION } from '../../utils/constants';
 import { isValidGoogleMapEmbedUrl } from '../../utils/mapUtils';
 
 const AdminSettings = () => {
@@ -61,7 +62,7 @@ const AdminSettings = () => {
         schoolName: settings.schoolName || '',
         tagline: settings.tagline || '',
         favicon: settings.favicon || '/favicon.ico',
-        admissionButtonText: settings.admissionButtonText || 'Admission Open 2026-27',
+        admissionButtonText: settings.admissionButtonText || `Admission Open ${CURRENT_ACADEMIC_SESSION}`,
         admissionButtonLink: settings.admissionButtonLink || '/contact',
         address: settings.address || '',
         phone: settings.phone || '',
