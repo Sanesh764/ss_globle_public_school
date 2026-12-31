@@ -11,15 +11,22 @@ if (!jwtSecret || jwtSecret.trim() === '' || placeholderSecrets.includes(jwtSecr
   process.exit(1);
 }
 
-// Railway dynamic PORT configuration with fallback
-const PORT = process.env.PORT || 8080;
+// Railway dynamic PORT configuration with fallback to 5000 (matches Dockerfile EXPOSE 5000)
+const rawPort = process.env.PORT;
+const parsedPort = rawPort !== undefined && rawPort.trim() !== '' ? Number(rawPort) : 5000;
+if (!Number.isInteger(parsedPort) || parsedPort < 1 || parsedPort > 65535) {
+  console.error(`[CONFIG ERROR] Invalid PORT environment variable: "${rawPort}". Must be an integer between 1 and 65535.`);
+  process.exit(1);
+}
+const PORT = parsedPort;
+const HOST = '0.0.0.0';
 
 let server;
 
 // Connect to Database and start HTTP server (NO automatic production seeding)
 connectDB().then(() => {
-  server = app.listen(PORT, () => {
-    console.log(` [STARTUP] S.S. Global Public School Server Running on Port ${PORT}`);
+  server = app.listen(PORT, HOST, () => {
+    console.log(` [STARTUP] S.S. Global Public School Server Running on http://${HOST}:${PORT}`);
   });
 }).catch((err) => {
   console.error('[DATABASE ERROR] Failed to initialize server:', err.message);
