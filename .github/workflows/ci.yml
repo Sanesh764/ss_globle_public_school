@@ -40,9 +40,6 @@ jobs:
       - name: Install frontend dependencies
         run: npm ci
 
-      - name: Run frontend unit tests
-        run: npm test
-
       - name: Run Oxlint
         run: npm run lint
 
@@ -60,6 +57,9 @@ jobs:
           test -f dist/downloads/index.html
           test -f dist/contact/index.html
           test -f dist/register/index.html
+
+      - name: Run frontend unit tests
+        run: npm test
 
   backend-ci:
     name: Backend CI
