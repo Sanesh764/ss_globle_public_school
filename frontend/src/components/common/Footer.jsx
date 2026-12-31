@@ -199,7 +199,7 @@ const Footer = memo(() => {
         {/* Bottom Copyright & Accreditation Row */}
         <div className="flex flex-col md:flex-row items-center justify-between text-xs text-[#EBE2CC]/75 gap-4 pt-1">
           <p className="text-center md:text-left font-normal flex flex-wrap items-center justify-center md:justify-start gap-1.5">
-            <span>© 2026 <span className="text-[#F4EFE3] font-semibold">{schoolName}</span>, Daudnagar. All Rights Reserved.</span>
+            <span>© 2027 <span className="text-[#F4EFE3] font-semibold">{schoolName}</span>, Daudnagar. All Rights Reserved.</span>
             <span className="hidden sm:inline text-[#4B6353]">•</span>
             <span className="inline-flex items-center gap-1.5 text-[11px]">
               Designed &amp; Developed by{' '}
