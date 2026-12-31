@@ -1,0 +1,130 @@
+name: CI
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  frontend-ci:
+    name: Frontend CI
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    env:
+      VITE_API_URL: https://example.invalid/api
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22.22.2
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.22.2'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Run Oxlint
+        run: npm run lint
+
+      - name: Build production bundle and generate static SEO HTML
+        run: npm run build
+
+      - name: Verify static SEO HTML outputs
+        run: |
+          test -f dist/index.html
+          test -f dist/about/index.html
+          test -f dist/facilities/index.html
+          test -f dist/gallery/index.html
+          test -f dist/videos/index.html
+          test -f dist/notices/index.html
+          test -f dist/downloads/index.html
+          test -f dist/contact/index.html
+          test -f dist/register/index.html
+
+      - name: Run frontend unit tests
+        run: npm test
+
+  backend-ci:
+    name: Backend CI
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+
+    services:
+      mongodb:
+        image: mongo:7-jammy
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --eval 'db.adminCommand(\"ping\")'"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      NODE_ENV: test
+      PORT: '5000'
+      TEST_MONGO_URI: mongodb://127.0.0.1:27017/ss_global_test_auth_db
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22.22.2
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.22.2'
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Install backend dependencies
+        run: npm ci
+
+      - name: Run Node.js syntax checks
+        run: |
+          node --check server.js
+          node --check src/app.js
+          node --check src/config/db.js
+          node --check src/config/cloudinary.js
+          node --check src/utils/seedData.js
+
+      - name: Verify startup environment validation fails closed on missing secrets
+        run: |
+          ! env -u JWT_SECRET -u MONGO_URI node server.js
+          ! JWT_SECRET="test_ci_only_secret" MONGO_URI="invalid_uri" node server.js
+
+      - name: Verify tests do not reference production MongoDB SRV URIs
+        run: |
+          ! grep -rn "mongodb+srv://" tests/
+
+      - name: Run complete backend test suite
+        run: npm run test:ci
+
+  backend-docker-ci:
+    name: Backend Docker Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build backend Docker image (validation only, no push)
+        run: docker build --file backend/Dockerfile --tag ss-global-backend:ci-validate ./backend
